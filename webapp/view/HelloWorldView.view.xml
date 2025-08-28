@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mvc:View xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:layout="sap.ui.layout"
+  xmlns:form="sap.ui.layout.form"
+  xmlns:core="sap.ui.core"
+  xmlns:richtexteditor="sap.ui.richtexteditor"
+  xmlns:viz="sap.viz.ui5"
+  controllerName="preview.app.controller.HelloWorldView"
+  displayBlock="true">
+  <Page title="HelloWorldView" enableScrolling="true">
+    <content>
+      <Page id="page_07rbb7h1" title="HelloWorld">
+        <form:SimpleForm id="simpleform_cuoh9r5k" editable="true" layout="ResponsiveGridLayout">
+          <Label id="label_46asybzz" text="Enter your name:"/>
+          <Input id="input_wliihgjc" placeholder="Enter your name:" value="{/enteryourname:}"/>
+          <Button id="button_use3zrii" text="Say Hello" type="Emphasized"/>
+        </form:SimpleForm>
+      </Page>
+    </content>
+  </Page>
+</mvc:View>

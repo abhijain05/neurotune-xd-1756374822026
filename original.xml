@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebDynpro xmlns="http://www.sap.com/wd/webdynpro">
+  <View name="HelloWorldView">
+    <Title>Hello World</Title>
+    <FormContainer id="formContainer">
+      <FormElement id="formElement1">
+        <Label id="label1" text="Enter your name:"/>
+        <InputField id="inputField1" value="{/data/name}" />
+      </FormElement>
+      <FormElement id="formElement2">
+        <Button id="button1" text="Say Hello" press="handleSayHello"/>
+        <TextView id="textView1" text="{/data/message}" />
+      </FormElement>
+    </FormContainer>
+    <MessageArea id="messageArea"/>
+  </View>
+  <Controller name="HelloWorldViewController">
+    <!-- Controller Methods -->
+    <Method name="handleSayHello">
+      <Source>
+        <![CDATA[
+          wdContext.currentContextElement().setMessage("Hello, "+wdContext.currentContextElement().getName());
+          wdThis.wdGetAPI().getMessageManager().reportSuccess("Hello World!");
+        ]]>
+      </Source>
+    </Method>
+    <!-- Context -->
+    <Context name="HelloWorldView">
+      <Node name="Data">
+          <Attribute name="name" type="string"/>
+          <Attribute name="message" type="string"/>
+      </Node>
+    </Context>
+
+    <!-- Initialization -->
+    <Method name="onInit">
+      <Source>
+        <![CDATA[
+          // Create a new context element
+          wdContext.nodeData().bindView(view);
+          wdContext.nodeData().createElements(1);
+          
+        ]]>
+      </Source>
+    </Method>
+  </Controller>
+</WebDynpro>
